@@ -1,0 +1,47 @@
+<div class="container mt-4">
+
+  <h2 class="text-center mb-4">
+    Product Categories
+  </h2>
+
+  @if (isLoading) {
+
+    <div class="text-center">
+      <p>Loading categories...</p>
+    </div>
+
+  } @else {
+
+    <div class="row g-4">
+
+      @for (category of categories; track category) {
+
+        <div class="col-md-4">
+
+          <div class="card h-100 shadow-sm">
+
+            <div class="card-body text-center">
+
+              <h5 class="card-title">
+                {{ category }}
+              </h5>
+
+              <a
+                routerLink="/products"
+                class="btn btn-primary">
+                View Products
+              </a>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>
