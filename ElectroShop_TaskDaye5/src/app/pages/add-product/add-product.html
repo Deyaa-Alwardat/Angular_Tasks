@@ -1,0 +1,77 @@
+<div class="container mt-4">
+
+  <h2>Add New Product</h2>
+
+  <form>
+
+    <div class="mb-3">
+      <label>Product Name</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="newProduct.name"
+        name="name">
+    </div>
+
+    <div class="mb-3">
+      <label>Description</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="newProduct.description"
+        name="description">
+    </div>
+
+    <div class="mb-3">
+      <label>Price</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="newProduct.price"
+        name="price">
+    </div>
+
+    <div class="mb-3">
+      <label>Category</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="newProduct.category"
+        name="category">
+    </div>
+
+    <div class="mb-3">
+      <label>Image URL</label>
+      <input
+        type="text"
+        class="form-control"
+        [(ngModel)]="newProduct.image"
+        name="image">
+    </div>
+
+    <div class="mb-3">
+      <label>Discount</label>
+      <input
+        type="number"
+        class="form-control"
+        [(ngModel)]="newProduct.discount"
+        name="discount">
+    </div>
+
+    <div class="mb-3">
+      <label>
+        <input
+          type="checkbox"
+          [(ngModel)]="newProduct.isAvailable"
+          name="isAvailable">
+        Available
+      </label>
+    </div>
+
+    <button type="button" class="btn btn-primary" (click)="addProduct()">
+      Add Product
+    </button>
+
+  </form>
+
+</div>

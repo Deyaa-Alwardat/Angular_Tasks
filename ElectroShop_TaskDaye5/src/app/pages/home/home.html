@@ -1,6 +1,27 @@
 <div class="home-container">
 
   <h1>Welcome to ElectroShop!</h1>
+  <div class="container mt-4">
+
+  <div class="row text-center">
+
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h3>Total Products</h3>
+        <h2>{{ totalProducts }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="card p-3">
+        <h3>Available Products</h3>
+        <h2>{{ availableProducts }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+</div>
 
   <p>
     Your one-stop shop for the latest electronics.
@@ -16,5 +37,42 @@
     <a routerLink="/products">Explore Products</a>
     <a routerLink="/categories">Browse Categories</a>
   </div>
+  <div class="featured-products">
+
+  <h2>Featured Products</h2>
+
+  <div class="row g-3">
+
+    @for (product of products.slice(0, 3); track product.id) {
+
+      <div class="col-md-4">
+
+        <div class="card h-100">
+
+          <img [src]="product.image" class="card-img-top">
+
+          <div class="card-body">
+
+            <h5>{{ product.name }}</h5>
+
+            <p>Price: ${{ product.price }}</p>
+
+            <p>Category: {{ product.category }}</p>
+
+            <a [routerLink]="['/product-details', product.id]">
+              View Details
+            </a>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+</div>
 
 </div>
