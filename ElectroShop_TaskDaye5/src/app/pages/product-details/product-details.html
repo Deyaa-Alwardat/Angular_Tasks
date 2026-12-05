@@ -1,60 +1,24 @@
 <div class="container mt-4">
-
   @if (product) {
-
-    <div class="card mx-auto" style="max-width: 600px;">
-
-      <img
-        [src]="product.image"
-        class="card-img-top"
-        alt="Product"
-        style="height: 300px; object-fit: contain;"
-      >
+    <div class="card mx-auto product-details-card">
+      <img [src]="product.image" [alt]="product.name" class="card-img-top product-image">
 
       <div class="card-body">
-
-        <h2 class="card-title">
-          {{ product.name }}
-        </h2>
-
-        <p class="card-text">
-          Price: {{ product.price }} JD
+        <h2 class="card-title">{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <p>Price: {{ product.price }} JD</p>
+        <p>Category: {{ product.category }}</p>
+        <p [class.text-success]="product.isAvailable" [class.text-danger]="!product.isAvailable">
+          {{ product.isAvailable ? 'Available' : 'Unavailable' }}
         </p>
-
-        <p class="card-text">
-          Category: {{ product.category }}
-        </p>
-
-        @if (product.isAvailable) {
-          <p class="text-success">Available</p>
-        } @else {
-          <p class="text-danger">Unavailable</p>
-        }
-
         @if (product.discount > 0) {
-          <p class="text-warning">
-            Discount: {{ product.discount }}%
-          </p>
+          <p class="text-warning">Discount: {{ product.discount }}%</p>
         }
-
-        <a routerLink="/products" class="btn btn-primary">
-          Back to Products
-        </a>
-
+        <a routerLink="/products" class="btn btn-primary">Back to Products</a>
       </div>
-
     </div>
-
   } @else {
-
-    <div class="alert alert-danger">
-      Product not found!
-    </div>
-
-    <a routerLink="/products" class="btn btn-primary">
-      Back to Products
-    </a>
-
+    <div class="alert alert-danger">Product not found.</div>
+    <a routerLink="/products" class="btn btn-primary">Back to Products</a>
   }
-
 </div>

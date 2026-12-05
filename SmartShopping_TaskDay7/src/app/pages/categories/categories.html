@@ -1,0 +1,72 @@
+<div class="container py-5">
+
+  <h2 class="text-center fw-bold mb-4">
+    Shop By Category
+  </h2>
+
+  <!-- Categories Buttons -->
+  <div class="d-flex justify-content-center gap-3 flex-wrap mb-5">
+
+    @for (category of categories; track category) {
+
+     <button
+            class="btn"
+            [ngClass]="{
+                'btn-primary': selectedCategory !== category,
+                'btn-warning': selectedCategory === category
+            }"
+            (click)="selectCategory(category)">
+
+            {{ category }}
+
+</button>
+    }
+
+  </div>
+
+  <!-- Selected Category -->
+  @if (selectedCategory) {
+
+    <h3 class="mb-4">
+      {{ selectedCategory }}
+    </h3>
+
+    <div class="row g-4">
+
+      @for (product of products; track product.id) {
+
+        <div class="col-12 col-md-6 col-lg-3">
+
+          <div class="card h-100 p-3">
+
+            <img
+              [src]="product.image"
+              [alt]="product.name"
+              class="card-img-top"
+              style="height: 180px; object-fit: contain;">
+
+            <div class="card-body">
+
+              <h5 class="card-title">
+                {{ product.name }}
+              </h5>
+
+              <p>{{ product.category }}</p>
+
+              <h5 class="text-primary">
+                {{ product.price | currency:'USD' }}
+              </h5>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      }
+
+    </div>
+
+  }
+
+</div>

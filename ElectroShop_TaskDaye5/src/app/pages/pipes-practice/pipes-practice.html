@@ -1,0 +1,50 @@
+<div class="container mt-4">
+  <h1 class="text-center mb-4">Angular Pipes Practice</h1>
+
+  <div class="card p-3 mb-3">
+    <h3>UpperCasePipe</h3>
+    <p>Original: {{ productName }}</p>
+    <p>Result: {{ productName | uppercase }}</p>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h3>LowerCasePipe</h3>
+    <p>Original: {{ category }}</p>
+    <p>Result: {{ category | lowercase }}</p>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h3>TitleCasePipe</h3>
+    <p>Original: {{ message }}</p>
+    <p>Result: {{ message | titlecase }}</p>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h3>CurrencyPipe</h3>
+    <p>USD: {{ price | currency:'USD' }}</p>
+    <p>JOD: {{ price | currency:'JOD' }}</p>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h3>DecimalPipe</h3>
+    <p>{{ rating | number:'1.2-2' }}</p>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h3>PercentPipe</h3>
+    <p>{{ discount | percent }}</p>
+  </div>
+
+  <div class="card p-3 mb-3">
+    <h3>SlicePipe</h3>
+    <p>All products:</p>
+    @for (product of products; track product) {
+      <p>{{ product }}</p>
+    }
+    <hr>
+    <p>First three:</p>
+    @for (product of products | slice:0:3; track product) {
+      <p>{{ product }}</p>
+    }
+  </div>
+</div>

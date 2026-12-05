@@ -1,0 +1,17 @@
+
+.container {
+  min-height: 70vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-size: 120px;
+  margin-bottom: 0;
+}
+
+h2 {
+  color: #172554;
+}

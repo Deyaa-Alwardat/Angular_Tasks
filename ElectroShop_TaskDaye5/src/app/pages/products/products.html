@@ -18,6 +18,45 @@
 
           <div class="card-body">
 
+          @if (editingProductId === product.id) {
+            <div class="mb-3">
+              <label class="form-label">Name</label>
+              <input class="form-control" [(ngModel)]="editProduct.name" [name]="'name' + product.id">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Description</label>
+              <input class="form-control" [(ngModel)]="editProduct.description" [name]="'description' + product.id">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Price</label>
+              <input class="form-control" type="number" min="1" [(ngModel)]="editProduct.price" [name]="'price' + product.id">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Category</label>
+              <input class="form-control" [(ngModel)]="editProduct.category" [name]="'category' + product.id">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Image path</label>
+              <input class="form-control" [(ngModel)]="editProduct.image" [name]="'image' + product.id">
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Discount</label>
+              <input class="form-control" type="number" min="0" [(ngModel)]="editProduct.discount" [name]="'discount' + product.id">
+            </div>
+
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" [(ngModel)]="editProduct.isAvailable" [name]="'available' + product.id">
+              <label class="form-check-label">Available</label>
+            </div>
+
+            <button class="btn btn-success me-2" (click)="saveUpdate()">Save</button>
+            <button class="btn btn-secondary" (click)="cancelUpdate()">Cancel</button>
+          } @else {
             <h5 class="card-title">
               {{ product.name }}
             </h5>
@@ -44,10 +83,16 @@
       View Details
     </a>
     <button
+      class="btn btn-warning"
+      (click)="startUpdate(product)">
+      Update
+    </button>
+    <button
   class="btn btn-danger"
   (click)="deleteProduct(product.id)">
   Delete
 </button>
+          }
           </div>
         </div>
 

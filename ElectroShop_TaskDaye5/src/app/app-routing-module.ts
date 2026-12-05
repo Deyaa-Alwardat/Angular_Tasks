@@ -6,6 +6,7 @@ import { Categories } from './pages/categories/categories';
 import { ProductDetails } from './pages/product-details/product-details';
 import { NotFound } from './pages/not-found/not-found';
 import { AddProduct } from './pages/add-product/add-product';
+import { PipesPractice } from './pages/pipes-practice/pipes-practice';
 const routes: Routes = [
   { path: '', component: Home },
 
@@ -18,6 +19,8 @@ const routes: Routes = [
   { path: 'products/:id', component: ProductDetails },
  
   { path: 'add-product', component: AddProduct },
+  
+  { path: 'pipes-practice', component: PipesPractice },
   
   { path: '**', component: NotFound }
 

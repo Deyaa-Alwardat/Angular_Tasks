@@ -1,0 +1,8 @@
+.product-details-card {
+  max-width: 600px;
+}
+
+.product-image {
+  height: 300px;
+  object-fit: contain;
+}

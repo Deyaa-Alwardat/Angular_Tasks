@@ -7,22 +7,50 @@ import { Product } from '../../models/product.model';
   styleUrl: './products.css',
   templateUrl: './products.html',
 })
-export class Products {
+export class Products implements OnInit {
   private productService = inject(ProductService);
- products: Product[] = [];
- ngOnInit(): void {
+  products: Product[] = [];
+  editingProductId: number | null = null;
+  editProduct: Product = {
+    id: 0,
+    name: '',
+    description: '',
+    price: 0,
+    category: '',
+    image: '',
+    isAvailable: true,
+    discount: 0
+  };
 
-  this.productService.getProductsObservable().subscribe(data => {
+  ngOnInit(): void {
+    this.products = this.productService.getProducts();
+  }
 
-    this.products = data;
+  deleteProduct(id: number): void {
+    this.productService.deleteProduct(id);
+  }
 
-  });
+  startUpdate(product: Product): void {
+    this.editingProductId = product.id;
+    this.editProduct = { ...product };
+  }
 
-}
+  saveUpdate(): void {
+    if (!this.editProduct.name.trim() || this.editProduct.price <= 0 || this.editProduct.discount < 0) {
+      alert('Please enter a product name and valid numbers.');
+      return;
+    }
 
-deleteProduct(id: number): void {
-  this.productService.deleteProduct(id);
-}
+    this.productService.updateProduct(this.editProduct.id, {
+      ...this.editProduct,
+      name: this.editProduct.name.trim()
+    });
+    this.cancelUpdate();
+  }
+
+  cancelUpdate(): void {
+    this.editingProductId = null;
+  }
 
 
 
@@ -47,38 +75,4 @@ deleteProduct(id: number): void {
 
 
   
-  // products = [
-    // {
-    //   id: 1,
-    //   name: 'MacBook Pro',
-    //   price: 750,
-    //   category: 'Laptops',
-    //   image: '/assets/Mack.jpg',
-    //   isAvailable: true,
-    //   discount: 10
-    // },
-    // {
-    //   id: 2,
-    //   name: 'iPad Pro',
-    //   price: 450,
-    //   category: 'Tablets',
-    //   image: '/assets/ipad.jpg',
-    //   isAvailable: true,
-    //   discount: 15
-    // },
-    // {
-    //   id: 3,
-    //   name: 'iPad Air',
-    //   price: 350,
-    //   category: 'Tablets',
-    //   image: '/assets/ipad1.jpg',
-    //   isAvailable: false,
-    //   discount: 0
-    // }
-  // ];
-  
-
-
-
-
 }

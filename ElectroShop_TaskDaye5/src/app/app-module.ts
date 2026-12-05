@@ -9,9 +9,20 @@ import { ProductDetails } from './pages/product-details/product-details';
 import { NotFound } from './pages/not-found/not-found';
 import { AddProduct } from './pages/add-product/add-product';
 import { FormsModule } from '@angular/forms';
+import { PipesPractice } from './pages/pipes-practice/pipes-practice';
+import { CommonModule } from '@angular/common';
 @NgModule({
-  declarations: [App, Home, Products, Categories, ProductDetails, NotFound, AddProduct],
-  imports: [BrowserModule, AppRoutingModule, FormsModule],
+  declarations: [
+    App,
+    Home,
+    Products,
+    Categories,
+    ProductDetails,
+    NotFound,
+    AddProduct,
+    PipesPractice
+  ],
+  imports: [BrowserModule, AppRoutingModule, FormsModule, CommonModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration()],
   bootstrap: [App],
 })

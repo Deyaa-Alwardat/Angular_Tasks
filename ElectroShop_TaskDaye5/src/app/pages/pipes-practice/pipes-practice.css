@@ -1,0 +1,7 @@
+.card h3 {
+  color: #172554;
+}
+
+.card p:last-child {
+  margin-bottom: 0;
+}
