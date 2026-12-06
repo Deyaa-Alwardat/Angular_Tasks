@@ -1,0 +1,60 @@
+
+<div class="container py-5">
+
+  <h2 class="text-center fw-bold mb-2">Special Offers</h2>
+
+  <p class="text-center text-muted mb-5">
+    Discover our best deals and save more!
+  </p>
+
+  <div class="row g-4">
+
+    @for (product of products(); track product.id) {
+
+      <div class="col-12 col-md-6 col-lg-4">
+
+        <div class="card h-100 shadow-sm">
+
+          <img
+            [src]="product.thumbnail"
+            [alt]="product.title"
+            class="card-img-top product-image"
+          >
+
+          <div class="card-body">
+
+            <h5 class="fw-bold">{{ product.title }}</h5>
+
+            <p class="text-muted">
+              {{ product.description }}
+            </p>
+
+            <div class="mb-3">
+              <span class="text-muted text-decoration-line-through me-2">
+                ${{ product.price }}
+              </span>
+
+              <span class="fw-bold text-success fs-5">
+                ${{ (product.price * (1 - product.discountPercentage / 100)).toFixed(2) }}
+              </span>
+            </div>
+
+            <span class="badge bg-danger">
+              {{ product.discountPercentage }}% OFF
+            </span>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    } @empty {
+
+      <p class="text-center">No special offers available.</p>
+
+    }
+
+  </div>
+
+</div>

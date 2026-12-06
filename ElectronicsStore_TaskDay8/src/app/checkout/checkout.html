@@ -1,0 +1,71 @@
+<div class="container py-5">
+  <h2 class="fw-bold mb-4">Checkout</h2>
+
+  @if (cartItems().length === 0) {
+    <div class="alert alert-info">
+      Your cart is empty. Add products before checkout.
+      <a routerLink="/products" class="alert-link">Browse products</a>
+    </div>
+  } @else {
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <form #checkoutForm="ngForm" (ngSubmit)="placeOrder(checkoutForm)" class="card shadow-sm">
+          <div class="card-body">
+            <h4 class="fw-bold mb-3">Customer Information</h4>
+
+            <div class="mb-3">
+              <label for="customerName" class="form-label">Customer Name</label>
+              <input id="customerName" name="name" type="text" class="form-control"
+                [(ngModel)]="customer.name" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="customerEmail" class="form-label">Email</label>
+              <input id="customerEmail" name="email" type="email" class="form-control"
+                [(ngModel)]="customer.email" required email>
+            </div>
+
+            <div class="mb-3">
+              <label for="customerPhone" class="form-label">Phone Number</label>
+              <input id="customerPhone" name="phone" type="tel" class="form-control"
+                [(ngModel)]="customer.phone" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="deliveryAddress" class="form-label">Delivery Address</label>
+              <textarea id="deliveryAddress" name="address" class="form-control" rows="3"
+                [(ngModel)]="customer.address" required></textarea>
+            </div>
+
+            @if (errorMessage()) {
+              <div class="alert alert-danger">{{ errorMessage() }}</div>
+            }
+
+            <button type="submit" class="btn btn-success w-100"
+              [disabled]="checkoutForm.invalid || cartItems().length === 0 || submitting()">
+              {{ submitting() ? 'Submitting...' : 'Place Order' }}
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="card shadow-sm">
+          <div class="card-body">
+            <h4 class="fw-bold mb-3">Your Order</h4>
+
+            @for (item of cartItems(); track item.id) {
+              <div class="d-flex justify-content-between gap-3 mb-2">
+                <span>{{ item.title }} × {{ item.quantity }}</span>
+                <span>${{ (item.price * item.quantity).toFixed(2) }}</span>
+              </div>
+            }
+
+            <hr>
+            <p class="fs-5 mb-0">Grand Total: <strong>${{ getTotal().toFixed(2) }}</strong></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

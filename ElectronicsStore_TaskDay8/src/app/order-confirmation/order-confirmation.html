@@ -1,0 +1,36 @@
+<div class="container py-5">
+  @if (order(); as currentOrder) {
+    <div class="card shadow-sm mx-auto confirmation-card">
+      <div class="card-body p-4 p-md-5">
+        <h2 class="text-success fw-bold">Order Placed Successfully</h2>
+        <p>Order ID: <strong>{{ currentOrder.response.id }}</strong></p>
+
+        <hr>
+        <h4 class="fw-bold">Customer Information</h4>
+        <p><strong>Name:</strong> {{ currentOrder.customer.name }}</p>
+        <p><strong>Email:</strong> {{ currentOrder.customer.email }}</p>
+        <p><strong>Phone:</strong> {{ currentOrder.customer.phone }}</p>
+        <p><strong>Delivery Address:</strong> {{ currentOrder.customer.address }}</p>
+
+        <hr>
+        <h4 class="fw-bold">Ordered Products</h4>
+        @for (item of currentOrder.items; track item.id) {
+          <div class="d-flex justify-content-between gap-3 mb-2">
+            <span>{{ item.title }} × {{ item.quantity }}</span>
+            <span>${{ (item.price * item.quantity).toFixed(2) }}</span>
+          </div>
+        }
+
+        <hr>
+        <p class="fs-5">Grand Total: <strong>${{ currentOrder.total.toFixed(2) }}</strong></p>
+        <a routerLink="/products" class="btn btn-primary">Continue Shopping</a>
+      </div>
+    </div>
+  } @else {
+    <div class="text-center">
+      <h2 class="fw-bold">No recent order found</h2>
+      <p>Complete checkout to see your order confirmation.</p>
+      <a routerLink="/products" class="btn btn-primary">Continue Shopping</a>
+    </div>
+  }
+</div>

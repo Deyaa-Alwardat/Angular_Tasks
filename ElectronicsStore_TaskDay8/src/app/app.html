@@ -1,0 +1,32 @@
+<nav class="navbar navbar-expand navbar-dark bg-dark shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/products">Electronics Store</a>
+
+    <div class="navbar-nav flex-row gap-3">
+      <a
+        class="nav-link"
+        routerLink="/products"
+        routerLinkActive="active"
+        [routerLinkActiveOptions]="{ exact: true }">
+        Products
+      </a>
+
+      <a
+        class="nav-link"
+        routerLink="/special-offers"
+        routerLinkActive="active">
+        Special Offers
+      </a>
+
+      <a class="nav-link" routerLink="/cart" routerLinkActive="active">
+        Shopping Cart
+      </a>
+
+      <a class="nav-link" routerLink="/checkout" routerLinkActive="active">
+        Checkout
+      </a>
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
