@@ -11,9 +11,10 @@ import { FormsModule } from '@angular/forms';
 import { Cart } from './cart/cart';
 import { Checkout } from './checkout/checkout';
 import { OrderConfirmation } from './order-confirmation/order-confirmation';
+import { ProductManagement } from './product-management/product-management';
 
 @NgModule({
-  declarations: [App, Products, ProductDetails, SpecialOffers, Cart, Checkout, OrderConfirmation],
+  declarations: [App, Products, ProductDetails, SpecialOffers, Cart, Checkout, OrderConfirmation, ProductManagement],
   imports: [BrowserModule, AppRoutingModule, RouterModule, FormsModule],
   providers: [provideBrowserGlobalErrorListeners(), provideClientHydration(), provideHttpClient()],
   bootstrap: [App],

@@ -6,6 +6,7 @@ import { SpecialOffers } from './special-offers/special-offers';
 import { Cart } from './cart/cart';
 import { Checkout } from './checkout/checkout';
 import { OrderConfirmation } from './order-confirmation/order-confirmation';
+import { ProductManagement } from './product-management/product-management';
 
 const routes: Routes = [
   { path: '', redirectTo: 'products', pathMatch: 'full' },
@@ -14,7 +15,8 @@ const routes: Routes = [
   { path: 'special-offers', component: SpecialOffers },
   { path: 'cart', component: Cart },
   { path: 'checkout', component: Checkout },
-  { path: 'order-confirmation', component: OrderConfirmation }
+  { path: 'order-confirmation', component: OrderConfirmation },
+  { path: 'product-management', component: ProductManagement }
 ];
 
 @NgModule({

@@ -2,6 +2,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { forkJoin, map, Observable } from 'rxjs';
+import { Product } from '../models/product';
 
 @Injectable({
   providedIn: 'root'
@@ -41,10 +42,20 @@ export class ProductService {
     );
   }
 
-  // Get product by ID
-getProductById(id: number): Observable<any> {
-  return this.http.get(`${this.apiUrl}/${id}`);
-}
+  // Get one product by ID
+  getProductById(id: number): Observable<Product> {
+    return this.http.get<Product>(`${this.apiUrl}/${id}`);
+  }
+
+  // Update a product with PUT
+  updateProduct(id: number, product: Product): Observable<Product> {
+    return this.http.put<Product>(`${this.apiUrl}/${id}`, product);
+  }
+
+  // Delete a product
+  deleteProduct(id: number): Observable<any> {
+    return this.http.delete(`${this.apiUrl}/${id}`);
+  }
 
   // Send the order to DummyJSON
   addOrder(order: any): Observable<any> {
